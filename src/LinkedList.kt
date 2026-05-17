@@ -8,10 +8,13 @@ class LinkedList : Listlike {
         val newNode = Node(data)
         newNode.next = head
         head = newNode
+
+        //O(1)
     }
     override fun getFirst(): String  {
         if (head == null) throw NoSuchElementException()
         return head!!.data
+        //O(1)
     }
 
     override fun addLast(data: String) {
@@ -25,12 +28,14 @@ class LinkedList : Listlike {
             }
             current?.next = newNode
         }
+        //O(n)
     }
 
     override fun removeFirst(): String  {
         val first = head ?: throw NoSuchElementException()
         head = first.next
         return first.data
+        //O(1)
     }
 
     override fun size(): Int {
@@ -41,6 +46,7 @@ class LinkedList : Listlike {
             current = current.next
         }
         return count
+        //O(n)
     }
 
     override fun contains(data: String): Boolean  {
@@ -53,10 +59,12 @@ class LinkedList : Listlike {
             current = current.next
         }
         return false
+        //O(n)
     }
 
     override fun isEmpty(): Boolean {
         return head == null
+        //O(1)
     }
 
     override fun get(index: Int): String  {
@@ -69,6 +77,7 @@ class LinkedList : Listlike {
             current = current?.next
         }
         return current?.data ?: throw IndexOutOfBoundsException("Index: $index")
+        //O(n)
     }
 
     override fun removeAtIndex(index: Int): String {
@@ -87,6 +96,7 @@ class LinkedList : Listlike {
         val removedData = current?.next?.data ?: throw IndexOutOfBoundsException("Index: $index")
         current?.next = current?.next?.next
         return removedData
+        //O(n)
     }
 
 }
